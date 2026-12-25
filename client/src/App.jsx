@@ -1,16 +1,57 @@
+
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+
+import Home from './pages/Home'
+import Login from './pages/Login'
+import Register from './pages/Register'
+import Dashboard from './pages/Dashboard'
+import Projects from './pages/Projects'
+import CodeReview from './pages/CodeReview'
+import ReviewHistory from './pages/ReviewHistory'
+import Profile from './pages/Profile'
+
+import MainLayout from './layouts/MainLayout'
+
 function App() {
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-6">
-      <div className="rounded-2xl bg-white p-8 text-center shadow-xl">
-        <h1 className="text-3xl font-bold text-blue-600">
-          CodeGuardian AI
-        </h1>
+    <BrowserRouter>
+      <Routes>
+        {/* Public Routes */}
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
 
-        <p className="mt-3 text-slate-600">
-          Tailwind CSS is working!
-        </p>
-      </div>
-    </div>
+        {/* Application Routes */}
+        <Route
+          element={
+            <MainLayout>
+              <Dashboard />
+            </MainLayout>
+          }
+          path="/dashboard"
+        />
+
+        <Route
+          path="/projects"
+          element={<MainLayout><Projects /></MainLayout>}
+        />
+
+        <Route
+          path="/review"
+          element={<MainLayout><CodeReview /></MainLayout>}
+        />
+
+        <Route
+          path="/history"
+          element={<MainLayout><ReviewHistory /></MainLayout>}
+        />
+
+        <Route
+          path="/profile"
+          element={<MainLayout><Profile /></MainLayout>}
+        />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
